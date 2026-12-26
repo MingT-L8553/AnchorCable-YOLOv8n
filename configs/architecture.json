@@ -1,0 +1,24 @@
+{
+  "input_size": 640,
+  "num_classes": 5,
+  "pki_kernels": [3, 5, 7, 9, 11],
+  "backbone": {
+    "P2": [32, 160, 160],
+    "P3": [64, 80, 80],
+    "P4": [128, 40, 40],
+    "P5": [256, 20, 20]
+  },
+  "neck": [
+    ["coarse_projection", "GSConv", ["SPPF(P5)"], 128],
+    ["p3_projection", "GSConv", ["P3"], 128],
+    ["top_down_4", "Zoom_cat + VoVGSCSP", ["p3_projection", "P4", "coarse_projection"], 128],
+    ["mid_projection", "GSConv", ["top_down_4"], 64],
+    ["p2_projection", "GSConv", ["P2"], 64],
+    ["fine", "Zoom_cat + VoVGSCSP", ["p2_projection", "P3", "mid_projection"], 64],
+    ["medium", "GSConv stride 2 on first input + concat + VoVGSCSP", ["fine", "mid_projection"], 128],
+    ["coarse", "GSConv stride 2 on first input + concat + VoVGSCSP", ["medium", "coarse_projection"], 256],
+    ["sequence", "ScalSeq", ["P3", "P4", "P5"], 64],
+    ["fine_sum", "Add", ["fine", "sequence"], 64]
+  ],
+  "detect": {"fine_sum": [64, 80, 80], "medium": [128, 40, 40], "coarse": [256, 20, 20]}
+}

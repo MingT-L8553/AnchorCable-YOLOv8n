@@ -1,0 +1,7 @@
+{
+  "seeds": [17, 42, 1234, 2026, 3407],
+  "images": {"train": 915, "val": 114, "test": 115},
+  "instances": {"train": 2217, "val": 226, "test": 240},
+  "primary_classes": ["Intact_anchor_cable", "Slightly_unraveled_anchor_cable", "Severely_unraveled_anchor_cable"],
+  "auxiliary_classes": ["Pallet", "Locktool"]
+}

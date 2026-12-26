@@ -1,0 +1,5 @@
+Pallet
+Locktool
+Intact_anchor_cable
+Slightly_unraveled_anchor_cable
+Severely_unraveled_anchor_cable
